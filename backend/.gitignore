@@ -1,0 +1,12 @@
+# Binaries / build output
+/bin/
+*.exe
+tmp/
+
+# Env files (never commit real secrets)
+.env
+
+# Go
+*.test
+*.out
+vendor/
