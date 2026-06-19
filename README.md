@@ -81,3 +81,37 @@ npm run dev         # opens http://localhost:5173
 Open http://localhost:5173 and sign in with **`demo@v2ex.local` / `password123`**.
 
 Full details are in [docs/01-getting-started.md](docs/01-getting-started.md).
+
+---
+
+## 🐳 Run with Docker (no Go/Node needed)
+
+If you just want the whole thing running with **one command**, the repo ships a
+[`docker-compose.yml`](docker-compose.yml) that builds and runs all three pieces —
+PostgreSQL, the Go API, and the React app served by nginx:
+
+```bash
+docker compose up --build        # build images + start everything
+```
+
+Then open **http://localhost:5173** and sign in with `demo@v2ex.local` / `password123`.
+
+On first start the backend container automatically **runs migrations and seeds**
+the sample data, so there are no extra steps. The frontend's nginx proxies
+`/api` to the backend, so everything is same-origin (no CORS to configure).
+
+| What | Command |
+|------|---------|
+| Start (rebuild if code changed) | `docker compose up --build` |
+| Start in the background | `docker compose up -d` |
+| **Stop everything** (no PID hunting) | `docker compose down` |
+| Stop **and wipe the database** | `docker compose down -v` |
+| Follow logs | `docker compose logs -f` |
+| List container status | `docker compose ps` |
+
+> 💡 **No more orphan processes.** Because every service is a container,
+> `docker compose down` cleanly stops all of them — you never need to find a
+> PID with `lsof` or `kill` a stray `go run` / `npm run dev` again.
+
+You can override the Postgres credentials, `JWT_SECRET`, etc. by copying
+[`.env.example`](.env.example) to `.env` (compose reads it automatically).

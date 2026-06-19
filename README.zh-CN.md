@@ -77,6 +77,37 @@ npm install
 npm run dev         # 打开 http://localhost:5173
 ```
 
-打开 http://localhost:5173，使用 **`demo@v2ex.local` / `password123`** 登录。
+打开 http://localhost:5173，使用 **`demo@v2ex.local` / `password123`** 登录。完整说明见 [docs/01-getting-started.zh-CN.md](docs/01-getting-started.zh-CN.md)。
 
-完整说明见 [docs/01-getting-started.zh-CN.md](docs/01-getting-started.zh-CN.md)。
+---
+
+## 🐳 用 Docker 运行（无需安装 Go/Node）
+
+如果你只想用**一条命令**把整个项目跑起来，仓库自带了
+[`docker-compose.yml`](docker-compose.yml)，它会构建并运行全部三个部分 ——
+PostgreSQL、Go API，以及由 nginx 提供服务的 React 应用：
+
+```bash
+docker compose up --build        # 构建镜像 + 启动所有服务
+```
+
+然后打开 **http://localhost:5173**，使用 `demo@v2ex.local` / `password123` 登录。
+
+首次启动时，后端容器会自动**执行迁移并写入示例数据**，无需额外步骤。
+前端的 nginx 会把 `/api` 反向代理到后端，因此一切都是同源的（无需配置 CORS）。
+
+| 操作 | 命令 |
+|------|---------|
+| 启动（代码变更时重新构建） | `docker compose up --build` |
+| 后台启动 | `docker compose up -d` |
+| **停止全部服务**（不用再找 PID） | `docker compose down` |
+| 停止**并清空数据库** | `docker compose down -v` |
+| 跟踪日志 | `docker compose logs -f` |
+| 查看容器状态 | `docker compose ps` |
+
+> 💡 **不再有孤儿进程。** 因为每个服务都是容器，`docker compose down`
+> 会干净地停掉所有服务 —— 你再也不用 `lsof` 找 PID，也不用 `kill`
+> 残留的 `go run` / `npm run dev` 了。
+
+你可以把 [`.env.example`](.env.example) 复制为 `.env` 来覆盖 Postgres 账号密码、
+`JWT_SECRET` 等（compose 会自动读取它）。

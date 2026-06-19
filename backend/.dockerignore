@@ -1,0 +1,9 @@
+# Don't send these into the build context (smaller, faster, no secrets).
+.env
+*.env
+!.env.example
+/bin/
+tmp/
+*.test
+*.out
+README*.md

@@ -1,0 +1,68 @@
+# Full stack in containers: Postgres + Go API + React (served by nginx).
+#
+#   docker compose up --build      # start everything (build images first time)
+#   docker compose up -d --build   # ... in the background
+#   docker compose logs -f         # follow logs
+#   docker compose down            # stop & remove containers (keeps the db volume)
+#   docker compose down -v         # ... and delete the database volume too
+#
+# Then open http://localhost:5173  (demo@v2ex.local / password123)
+name: myv2ex
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: myv2ex_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-v2ex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-v2ex}
+      POSTGRES_DB: ${POSTGRES_DB:-v2ex}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-v2ex} -d ${POSTGRES_DB:-v2ex}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: myv2ex_api
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://${POSTGRES_USER:-v2ex}:${POSTGRES_PASSWORD:-v2ex}@db:5432/${POSTGRES_DB:-v2ex}?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      JWT_EXPIRY_HOURS: "72"
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      SEED_ON_START: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    container_name: myv2ex_web
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
