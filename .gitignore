@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets — commit the .example templates, never the real ones
+.env
+*.env
+!.env.example
+
+# Logs
+*.log
