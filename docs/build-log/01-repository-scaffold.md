@@ -1,5 +1,7 @@
 # 01 · Initialize the repository
 
+> 🌐 **English** · [中文](01-repository-scaffold.zh-CN.md)
+
 **Commit:** `chore: initialize repository`
 
 ## What this commit does

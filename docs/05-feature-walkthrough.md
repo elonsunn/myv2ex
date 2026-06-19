@@ -1,5 +1,7 @@
 # 05 · Feature walkthrough: posting a reply
 
+> 🌐 **English** · [中文](05-feature-walkthrough.zh-CN.md)
+
 The best way to understand a fullstack app is to follow **one feature through
 every layer**. We'll trace what happens when a logged-in user posts a reply to a
 topic. This touches auth, the API client, routing, middleware, a transaction, and

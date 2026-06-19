@@ -1,5 +1,7 @@
 # 11 · Feature pages
 
+> 🌐 **English** · [中文](11-frontend-pages.zh-CN.md)
+
 **Commit:** `feat(frontend): feature pages`
 
 ## What this commit does

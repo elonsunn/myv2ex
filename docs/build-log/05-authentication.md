@@ -1,5 +1,7 @@
 # 05 · Authentication (bcrypt + JWT)
 
+> 🌐 **English** · [中文](05-authentication.zh-CN.md)
+
 **Commit:** `feat(backend): authentication`
 
 ## What this commit does

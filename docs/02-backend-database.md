@@ -1,5 +1,7 @@
 # 02 · Backend: database & sqlc
 
+> 🌐 **English** · [中文](02-backend-database.zh-CN.md)
+
 This is where the data lives. We'll cover three things:
 
 1. **Schema design** — the tables and how they relate.

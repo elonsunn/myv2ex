@@ -1,5 +1,7 @@
 # 03 · Backend: the HTTP API
 
+> 🌐 **English** · [中文](03-backend-api.zh-CN.md)
+
 This is the heart of the backend: the layer that turns HTTP requests into
 database queries and JSON responses. We'll build up the mental model from the
 outside in.

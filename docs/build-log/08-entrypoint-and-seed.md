@@ -1,5 +1,7 @@
 # 08 · Entrypoint & data seeder
 
+> 🌐 **English** · [中文](08-entrypoint-and-seed.zh-CN.md)
+
 **Commit:** `feat(backend): entrypoint & data seeder`
 
 ## What this commit does

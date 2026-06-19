@@ -1,5 +1,7 @@
 # 01 · Getting started
 
+> 🌐 **English** · [中文](01-getting-started.zh-CN.md)
+
 This guide gets the whole stack running on your machine. Take it slowly the first
 time — understanding *why* each command exists is the point.
 

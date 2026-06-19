@@ -1,5 +1,7 @@
 # 06 · Next steps & exercises
 
+> 🌐 **English** · [中文](06-next-steps.zh-CN.md)
+
 You now have a working fullstack app and a mental model of how it fits together.
 The fastest way to *cement* that knowledge is to change it. Below are exercises
 ordered from easiest to hardest. For each, the goal is to touch the layers

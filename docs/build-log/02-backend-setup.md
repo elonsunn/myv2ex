@@ -1,5 +1,7 @@
 # 02 · Backend project setup & configuration
 
+> 🌐 **English** · [中文](02-backend-setup.zh-CN.md)
+
 **Commit:** `feat(backend): project setup & configuration`
 
 ## What this commit does

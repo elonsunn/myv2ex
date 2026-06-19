@@ -1,5 +1,7 @@
 # Backend — myv2ex API
 
+> 🌐 **English** · [中文](README.zh-CN.md)
+
 Go API server (standard library + [chi](https://github.com/go-chi/chi) +
 [sqlc](https://sqlc.dev)) backed by PostgreSQL.
 

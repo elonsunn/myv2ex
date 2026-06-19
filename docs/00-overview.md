@@ -1,5 +1,7 @@
 # 00 · Overview & architecture
 
+> 🌐 **English** · [中文](00-overview.zh-CN.md)
+
 This guide gives you the mental model for the whole project. Read it once, then
 refer back to it as you go through the others.
 

@@ -1,5 +1,7 @@
 # 04 · SQL queries & sqlc-generated code
 
+> 🌐 **English** · [中文](04-sqlc-queries.zh-CN.md)
+
 **Commit:** `feat(backend): SQL queries & sqlc-generated code`
 
 ## What this commit does

@@ -1,5 +1,7 @@
 # 10 · App shell, routing & auth context
 
+> 🌐 **English** · [中文](10-frontend-shell.zh-CN.md)
+
 **Commit:** `feat(frontend): app shell, routing & auth`
 
 ## What this commit does

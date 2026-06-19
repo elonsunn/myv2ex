@@ -1,5 +1,7 @@
 # Frontend — myv2ex web app
 
+> 🌐 **English** · [中文](README.zh-CN.md)
+
 React + TypeScript single-page app built with [Vite](https://vite.dev). Talks to
 the Go API over JSON.
 

@@ -1,5 +1,7 @@
 # 09 · Frontend scaffold & API layer
 
+> 🌐 **English** · [中文](09-frontend-scaffold.zh-CN.md)
+
 **Commit:** `feat(frontend): scaffold & API layer`
 
 ## What this commit does

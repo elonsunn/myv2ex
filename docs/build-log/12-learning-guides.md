@@ -1,5 +1,7 @@
 # 12 · Learning guides
 
+> 🌐 **English** · [中文](12-learning-guides.zh-CN.md)
+
 **Commit:** `docs: add learning guides`
 
 ## What this commit does

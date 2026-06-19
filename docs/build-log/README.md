@@ -1,5 +1,7 @@
 # Build log
 
+> 🌐 **English** · [中文](README.zh-CN.md)
+
 This folder is a **commit-by-commit diary** of how this project was built. Unlike
 the [learning guides](../00-overview.md) (which explain the *finished* system by
 topic), the build log follows the **chronological order the code was written** —

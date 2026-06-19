@@ -1,5 +1,7 @@
 # 03 · Database schema & migrations
 
+> 🌐 **English** · [中文](03-database-schema.zh-CN.md)
+
 **Commit:** `feat(backend): database schema & migrations`
 
 ## What this commit does

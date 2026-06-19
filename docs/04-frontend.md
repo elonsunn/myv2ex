@@ -1,5 +1,7 @@
 # 04 · Frontend: the React app
 
+> 🌐 **English** · [中文](04-frontend.zh-CN.md)
+
 The frontend is a **single-page application (SPA)**: the browser loads one HTML
 page and React swaps the content as you navigate, fetching data from the API as
 needed. Everything lives in [`frontend/src`](../frontend/src).

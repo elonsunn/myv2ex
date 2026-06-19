@@ -1,5 +1,7 @@
 # myv2ex — A V2EX clone for learning fullstack development
 
+> 🌐 **English** · [中文](README.zh-CN.md)
+
 This is a small but complete community forum (inspired by [V2EX](https://www.v2ex.com))
 built to **learn how a real fullstack web app fits together**:
 
